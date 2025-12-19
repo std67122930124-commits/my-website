@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การเขียนโปรแกรมประยุกต์บนเว็บ</title>
+    <style>
+        /* จัดการพื้นฐาน */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Sarabun', Arial, sans-serif;
+            background: #f1f1f1;
+            line-height: 1.6;
+        }
+
+        /* ===== Header ===== */
+        .video-header {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            background: #333;
+        }
+        .video-header video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+        }
+        .header-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 25px 45px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 650px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* ===== Menu (Tabs) ===== */
+        .topnav {
+            background: #333;
+            display: flex;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .topnav button {
+            background: none;
+            border: none;
+            color: #fff;
+            padding: 16px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .topnav button:hover {
+            background: #444;
+            color: #ffd700;
+        }
+        .topnav button.active {
+            background: #ffd700;
+            color: #000;
+        }
+
+        /* ===== Layout ===== */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            display: flex;
+            gap: 25px;
+            padding: 0 20px;
+        }
+        .leftcolumn { flex: 3; }
+        .rightcolumn { flex: 1; }
+
+        /* ===== Tab Logic (สลับหน้า) ===== */
+        .tab-content { display: none; }
+        .active-content { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== Card Design (แก้ตัวอักษรลอย) ===== */
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        .card h2 {
+            border-left: 6px solid #333;
+            padding-left: 15px;
+            margin-bottom: 10px;
+        }
+        .date-text {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .post-img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .content-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 15px;
+        }
+        .content-list li {
+            margin-bottom: 10px;
+            display: flex;
+        }
+        .content-list li::before {
+            content: "➔";
+            margin-right: 12px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* ===== Sidebar Items ===== */
+        .sidebar-img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .side-link {
+            display: block;
+            color: #0066cc;
+            text-decoration: none;
+            margin-bottom: 8px;
+            padding: 5px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .side-link:hover { color: #ffd700; border-bottom: 1px solid #ffd700; }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 850px) {
+            .container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-header">
+        <video autoplay muted loop playsinline>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+        <div class="header-content">
+            <h1>การเขียนโปรแกรมประยุกต์บนเว็บ</h1>
+            <p>HTML • CSS • JAVASCRIPT • PYTHON</p>
+        </div>
+    </div>
+
+    <div class="topnav">
+        <button class="tab-btn active" onclick="openTab(event, 'html')">HTML</button>
+        <button class="tab-btn" onclick="openTab(event, 'css')">CSS</button>
+        <button class="tab-btn" onclick="openTab(event, 'js')">JAVASCRIPT</button>
+        <button class="tab-btn" onclick="openTab(event, 'python')">PYTHON</button>
+    </div>
+
+    <div class="container">
+        <div class="leftcolumn">
+            
+            <div id="html" class="tab-content active-content">
+                <div class="card">
+                    <h2>HTML</h2>
+                    <p class="date-text">เขียนเมื่อวันที่ 6 สิงหาคม พ.ศ. 2534</p>
+                    <img src="html1.png" class="post-img">
+                    <p><b>ภาษา HTML</b></p>
+                    <ul class="content-list">
+                        <li>HTML เป็น Markup Language ใช้สำหรับกำหนดโครงสร้างของหน้าเว็บ</li>
+                        <li>ไม่ใช่ภาษาโปรแกรม เพราะไม่สามารถคำนวณหรือประมวลผลตรรกะได้</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="css" class="tab-content">
+                <div class="card">
+                    <h2>CSS</h2>
+                    <p class="date-text">เขียนเมื่อวันที่ 17 ธันวาคม พ.ศ. 2539</p>
+                    <img src="CSS2.jpg" class="post-img">
+                    <p><b>ภาษา CSS</b></p>
+                    <ul class="content-list">
+                        <li>CSS ใช้สำหรับกำหนดรูปแบบและความสวยงามของเว็บไซต์</li>
+                        <li>ช่วยจัดการเรื่องสี ฟอนต์ ขนาด และการจัดวาง Layout</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="js" class="tab-content">
+                <div class="card">
+                    <h2>JAVASCRIPT</h2>
+                    <p class="date-text">เขียนเมื่อเดือน ธันวาคม พ.ศ. 2538</p>
+                    <img src="java2.jpg" class="post-img">
+                    <p><b>ภาษา JAVASCRIPT</b></p>
+                    <ul class="content-list">
+                        <li>เพิ่มความสามารถในการโต้ตอบกับผู้ใช้ (Interactive)</li>
+                        <li>สามารถใช้สร้างแอนิเมชัน และแอปพลิเคชันเว็บที่ซับซ้อนได้</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="python" class="tab-content">
+                <div class="card">
+                    <h2>PYTHON</h2>
+                    <p class="date-text">เขียนเมื่อวันที่ 20 กุมภาพันธ์ พ.ศ. 2534</p>
+                    <img src="python.jpg" class="post-img">
+                    <p><b>ภาษา PYTHON</b></p>
+                    <ul class="content-list">
+                        <li>เน้นความอ่านง่ายของโค้ด นิยมใช้ในงาน AI และ Data Science</li>
+                        <li>มีไลบรารีรองรับจำนวนมาก ทำให้พัฒนาโปรแกรมได้รวดเร็ว</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="rightcolumn">
+            <div class="card">
+                <h3>ผู้จัดทำข้อมูล</h3>
+                <img src="14197.jpg" class="sidebar-img">
+                <p><b>นายธนวัฒน์ ต้นจันทร์</b></p>
+                <p>นักศึกษา IT</p>
+            </div>
+
+            <div class="card">
+                <h3>ลิงก์อื่น</h3>
+                <a href="https://www.w3schools.com/html/" class="side-link" target="_blank">HTML Tutorial</a>
+                <a href="https://www.w3schools.com/css/" class="side-link" target="_blank">CSS Tutorial</a>
+                <a href="https://www.javascript.com/" class="side-link" target="_blank">JavaScript Guide</a>
+                <a href="https://www.python.org/" class="side-link" target="_blank">Python Official</a>
+            </div>
+
+            <div class="card">
+                <h3>ติดต่อเรา</h3>
+                <p><b>Facebook:</b> <a href="https://www.facebook.com/share/1BjhZacfpW/" target="_blank" class="side-link" style="display:inline; border:none;">Thanawat Facebook</a></p>
+                <p><b>Line:</b> <a href="https://line.me/ti/p/~pon3288zx" target="_blank" class="side-link" style="display:inline; border:none;">@pon3288zx</a></p>
+                <p><b>Phone:</b> 061-851-8380</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h3>มหาวิทยาลัยราชภัฏอุบลราชธานี</h3>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active-content");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active-content");
+            evt.currentTarget.className += " active";
+            window.scrollTo(0, 0); // เลื่อนขึ้นบนสุดเมื่อเปลี่ยนหน้า
+        }
+    </script>
+
+</body>
+</html>
